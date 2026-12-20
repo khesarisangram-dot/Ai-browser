@@ -1,100 +1,56 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Browser</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
- text-align:center;
-}
-header{
- padding:25px;
- font-size:30px;
- font-weight:bold;
- color:#55d6ff;
-}
-.container{
- max-width:650px;
- margin:100px auto;
- padding:20px;
-}
-h1{font-size:36px}
-.search{
- display:flex;
- gap:8px;
- margin-top:30px;
-}
-input{
- flex:1;
- padding:16px;
- border-radius:12px;
- border:0;
- font-size:16px;
- min-width:0;
-}
-button{
- border:0;
- border-radius:12px;
- padding:14px;
- background:#168cff;
- color:white;
- cursor:pointer;
- font-size:15px;
-}
-.buttons{
- display:flex;
- justify-content:center;
- gap:12px;
- margin-top:20px;
- flex-wrap:wrap;
-}
-footer{
- margin-top:100px;
- color:#aaa;
-}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#172438;padding:15px;font-size:24px;color:#55d6ff}
+nav{display:flex;gap:7px;padding:12px;flex-wrap:wrap}
+button{background:#168cff;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer}
+input{flex:1;min-width:150px;padding:13px;border:0;border-radius:8px}
+.search{display:flex;gap:7px;flex:1}
+main{text-align:center;margin:90px 15px}
+iframe{width:100%;height:70vh;border:0;background:white}
 </style>
 </head>
 <body>
 <header>🌐 AI Browser</header>
-
-<div class="container">
-<h1>Welcome to AI Browser</h1>
-<p>Your Smart Internet Search</p>
-
+<nav>
+<button onclick="back()">←</button>
+<button onclick="forward()">→</button>
+<button onclick="refresh()">⟳</button>
+<button onclick="home()">⌂</button>
 <div class="search">
-<input id="search" placeholder="Search or enter website">
+<input id="url" placeholder="Search Google or enter website">
 <button onclick="go()">Go</button>
 </div>
-
-<div class="buttons">
-<button onclick="ai()">✨ AI Search</button>
-<button onclick="google()">Google</button>
-</div>
-</div>
-
-<footer>AI Browser © 2026</footer>
-
+<button onclick="newtab()">＋ New Tab</button>
+</nav>
+<main id="welcome">
+<h1>Welcome to AI Browser</h1>
+<p>Your Smart Internet Browser</p>
+</main>
 <script>
+let tabs=[];
+let current=0;
 function go(){
- let q=document.getElementById("search").value.trim();
- if(!q)return;
- let url=/^https?:\/\//i.test(q)
- ? q : "https://www.google.com/search?q="+encodeURIComponent(q);
- window.open(url,"_blank");
+let q=document.getElementById('url').value.trim();
+if(!q)return;
+let address=/^https?:\/\//i.test(q)?q:
+'https://www.google.com/search?q='+encodeURIComponent(q);
+window.open(address,'_blank');
 }
-function ai(){
- let q=document.getElementById("search").value.trim();
- window.open("https://chatgpt.com/?q="+encodeURIComponent(q)," _blank");
+function back(){history.back()}
+function forward(){history.forward()}
+function refresh(){location.reload()}
+function home(){
+document.getElementById('url').value='';
+document.getElementById('welcome').style.display='block';
 }
-function google(){
- window.open("https://www.google.com","_blank");
+function newtab(){
+window.open('https://www.google.com','_blank');
 }
 </script>
 </body>
