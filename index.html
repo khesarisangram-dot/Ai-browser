@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Browser</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+ text-align:center;
+}
+header{
+ padding:25px;
+ font-size:30px;
+ font-weight:bold;
+ color:#55d6ff;
+}
+.container{
+ max-width:650px;
+ margin:100px auto;
+ padding:20px;
+}
+h1{font-size:36px}
+.search{
+ display:flex;
+ gap:8px;
+ margin-top:30px;
+}
+input{
+ flex:1;
+ padding:16px;
+ border-radius:12px;
+ border:0;
+ font-size:16px;
+ min-width:0;
+}
+button{
+ border:0;
+ border-radius:12px;
+ padding:14px;
+ background:#168cff;
+ color:white;
+ cursor:pointer;
+ font-size:15px;
+}
+.buttons{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin-top:20px;
+ flex-wrap:wrap;
+}
+footer{
+ margin-top:100px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+<header>🌐 AI Browser</header>
+
+<div class="container">
+<h1>Welcome to AI Browser</h1>
+<p>Your Smart Internet Search</p>
+
+<div class="search">
+<input id="search" placeholder="Search or enter website">
+<button onclick="go()">Go</button>
+</div>
+
+<div class="buttons">
+<button onclick="ai()">✨ AI Search</button>
+<button onclick="google()">Google</button>
+</div>
+</div>
+
+<footer>AI Browser © 2026</footer>
+
+<script>
+function go(){
+ let q=document.getElementById("search").value.trim();
+ if(!q)return;
+ let url=/^https?:\/\//i.test(q)
+ ? q : "https://www.google.com/search?q="+encodeURIComponent(q);
+ window.open(url,"_blank");
+}
+function ai(){
+ let q=document.getElementById("search").value.trim();
+ window.open("https://chatgpt.com/?q="+encodeURIComponent(q)," _blank");
+}
+function google(){
+ window.open("https://www.google.com","_blank");
+}
+</script>
+</body>
+</html>
